@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,24 +28,13 @@
 }
 
 html {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  overscroll-behavior: none;
+  min-height: 100%;
 }
 
 body {
   margin: 0;
-  padding: 12px;
-  width: 100%;
-  height: 100vh;
-  height: 100svh;
-  min-height: 0;
-  overflow: hidden;
-  overscroll-behavior: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  padding: 24px 14px;
+  min-height: 100vh;
   font-family: 'Poppins', sans-serif;
   color: var(--text);
   background:
@@ -58,14 +48,8 @@ body {
   position: relative;
   z-index: 2;
   width: min(100%, 540px);
-  height: calc(100svh - 24px);
-  max-height: 780px;
-  min-height: 0;
   margin: 0 auto;
-  padding: clamp(12px, 2.4vh, 22px) clamp(14px, 4vw, 26px);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+  padding: 28px 26px 30px;
   background: linear-gradient(160deg, rgba(27,23,52,.98), rgba(19,17,39,.98));
   border: 1px solid var(--border);
   border-radius: 20px;
@@ -86,13 +70,12 @@ body {
 }
 
 .logo {
-  flex: 0 0 auto;
   text-align: center;
-  margin: 0 0 6px;
+  margin: 0 0 12px;
 }
 
 .logo img {
-  width: clamp(48px, 8vh, 76px);
+  width: 92px;
   max-width: 35%;
   height: auto;
   object-fit: contain;
@@ -100,9 +83,9 @@ body {
 
 h2 {
   text-align: center;
-  margin: 2px 0 10px;
+  margin: 4px 0 22px;
   color: var(--text);
-  font-size: clamp(1.05rem, 2.6vh, 1.35rem);
+  font-size: 1.45rem;
   font-weight: 700;
   letter-spacing: .2px;
 }
@@ -113,9 +96,8 @@ h2 {
   background: #0d0b1d;
   border: 1px solid rgba(167,139,250,.12);
   border-radius: 50px;
-  margin: 8px 0 6px;
+  margin: 15px 0 12px;
   overflow: hidden;
-  flex: 0 0 auto;
 }
 
 .progress-bar {
@@ -131,8 +113,7 @@ h2 {
   text-align: center;
   font-size: .82rem;
   color: var(--muted);
-  margin-bottom: 10px;
-  flex: 0 0 auto;
+  margin-bottom: 24px;
 }
 
 .question {
@@ -141,17 +122,15 @@ h2 {
 
 .question.active {
   display: block;
-  flex: 1 1 auto;
-  min-height: 0;
   animation: fade .25s ease;
 }
 
 .question > label {
   display: block;
-  margin: 0 0 6px;
+  margin: 0 0 9px;
   color: #ddd6fe;
   font-weight: 600;
-  font-size: clamp(.78rem, 1.8vh, .9rem);
+  font-size: .93rem;
   line-height: 1.5;
 }
 
@@ -160,8 +139,8 @@ input[type="tel"],
 textarea {
   display: block;
   width: 100%;
-  padding: 9px 11px;
-  margin: 0 0 10px;
+  padding: 13px 14px;
+  margin: 0 0 20px;
   color: var(--text);
   background: #0d0b1d;
   border: 1px solid #30294d;
@@ -184,18 +163,17 @@ textarea:focus {
 }
 
 .options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin: 8px 0 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 12px 0 22px;
 }
 
 .options label {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 11px;
-  min-height: 42px;
+  padding: 13px 14px;
   margin: 0;
   color: #ddd6fe;
   background: rgba(13,11,29,.78);
@@ -235,16 +213,14 @@ textarea:focus {
 .btn-group {
   display: flex;
   justify-content: space-between;
-  gap: 10px;
-  margin-top: auto;
-  padding-top: 8px;
-  flex: 0 0 auto;
+  gap: 12px;
+  margin-top: 28px;
 }
 
 button {
   flex: 1;
-  min-height: 40px;
-  padding: 9px 14px;
+  min-height: 46px;
+  padding: 12px 18px;
   color: #fff;
   background: linear-gradient(135deg, var(--purple), #6541d9);
   border: 1px solid rgba(196,181,253,.18);
@@ -271,8 +247,7 @@ button:disabled {
 }
 
 textarea {
-  resize: none;
-  max-height: 22vh;
+  resize: vertical;
 }
 
 #loadingOverlay {
@@ -313,114 +288,20 @@ textarea {
 
 @media (max-width: 520px) {
   body {
-    padding: 8px;
+    padding: 14px 10px;
   }
 
   .container {
-    width: 100%;
-    height: calc(100svh - 16px);
-    padding: 12px 14px;
+    padding: 22px 17px 24px;
     border-radius: 16px;
   }
 
   h2 {
-    font-size: 1.08rem;
-    margin-bottom: 8px;
-  }
-
-  .logo img {
-    width: clamp(44px, 7vh, 64px);
-  }
-
-  .progress-container {
-    margin-top: 6px;
-  }
-
-  .progress-text {
-    margin-bottom: 8px;
-    font-size: .72rem;
-  }
-
-  .options {
-    gap: 7px;
-    margin: 7px 0 8px;
-  }
-
-  .options label {
-    padding: 8px 9px;
-    min-height: 38px;
-    font-size: .82rem;
-    gap: 7px;
-  }
-
-  input[type="text"],
-  input[type="tel"],
-  textarea {
-    padding: 8px 10px;
-    margin-bottom: 8px;
-    font-size: .84rem;
-  }
-
-  .question > label {
-    font-size: .82rem;
-    margin-bottom: 5px;
+    font-size: 1.25rem;
   }
 
   .btn-group {
-    gap: 8px;
-    padding-top: 6px;
-  }
-
-  button {
-    min-height: 38px;
-    padding: 8px 10px;
-    font-size: .84rem;
-  }
-}
-
-@media (max-height: 620px) {
-  body {
-    padding: 6px;
-  }
-
-  .container {
-    height: calc(100svh - 12px);
-    padding-top: 7px;
-    padding-bottom: 7px;
-  }
-
-  .logo {
-    margin-bottom: 2px;
-  }
-
-  .logo img {
-    width: 42px;
-  }
-
-  h2 {
-    margin-bottom: 4px;
-    font-size: 1rem;
-  }
-
-  .progress-container {
-    height: 6px;
-    margin: 4px 0;
-  }
-
-  .progress-text {
-    margin-bottom: 5px;
-  }
-
-  .options label {
-    min-height: 34px;
-    padding: 6px 8px;
-  }
-
-  input[type="text"],
-  input[type="tel"],
-  textarea {
-    padding: 7px 9px;
-    margin-bottom: 6px;
+    gap: 10px;
   }
 }
 </style>
@@ -498,6 +379,17 @@ textarea {
 
     <!-- QUESTION 5 -->
     <div class="question">
+      <label>If we start a daily subscription, which plan would you like?</label>
+      <div class="options">
+        <label><input type="radio" name="subscription" value="Daily Meals" required><span>Daily Meals</span></label>
+        <label><input type="radio" name="subscription" value="3 Days a Week"><span>3 Days a Week</span></label>
+        <label><input type="radio" name="subscription" value="Weekly"><span>Weekly</span></label>
+        <label><input type="radio" name="subscription" value="Occasional"><span>Occasional</span></label>
+      </div>
+    </div>
+
+    <!-- QUESTION 6 -->
+    <div class="question">
       <label>Would you like to add anything?</label>
       <div class="options">
         <label><input type="radio" name="addons" value="Fresh Juices & Shakes" required><span>Fresh Juices & Shakes</span></label>
@@ -507,7 +399,7 @@ textarea {
       </div>
     </div>
 
-    <!-- QUESTION 6 -->
+    <!-- QUESTION 7 -->
     <div class="question">
       <label>Any food item you’d love to have on our menu?</label>
       <textarea name="food-item" rows="3" required placeholder="Please type your answer..."></textarea>
