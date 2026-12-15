@@ -1,167 +1,341 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>The Mom's Kitchen</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <style>
-    body {
-      margin: 0;
-      font-family: "Segoe UI", Arial, sans-serif;
-      background-color: #090817;
-      color: #2b2b2b;
-      padding-bottom: 120px; /* space for bottom buttons */
+    :root {
+      --bg: #090817;
+      --panel: #131127;
+      --panel2: #1b1734;
+      --purple: #8b5cf6;
+      --purple2: #a78bfa;
+      --cyan: #22d3ee;
+      --green: #22c55e;
+      --text: #f5f3ff;
+      --muted: #a5a0bd;
+      --border: rgba(167,139,250,.22);
     }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      padding-bottom: 150px;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+
+      background:
+        radial-gradient(circle at 10% 0%, rgba(91,33,182,.22), transparent 35%),
+        radial-gradient(circle at 90% 100%, rgba(34,211,238,.08), transparent 30%),
+        var(--bg);
+    }
+
     .container {
       max-width: 900px;
       margin: auto;
-      padding: 20px;
+      padding: 28px 20px;
       text-align: center;
     }
-    .logo img {
-      max-width: 200px;
-      border-radius: 16px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+
+    .logo {
+      margin-bottom: 18px;
     }
-    /* H1 background */
+
+    .logo img {
+      width: 150px;
+      max-width: 45%;
+      border-radius: 16px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 18px rgba(0,0,0,.3));
+    }
+
     h1 {
       display: inline-block;
-      background: #fecd50;
-      padding: 6px 16px;
-      border-radius: 12px;
+      padding: 12px 22px;
+      margin: 8px 0 20px;
+
+      color: var(--text);
+      background: linear-gradient(
+        135deg,
+        var(--purple),
+        #6541d9
+      );
+
+      border: 1px solid rgba(196,181,253,.2);
+      border-radius: 13px;
+
       font-size: 30px;
-      font-weight: 700;
-      margin-top: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      font-weight: 800;
+      box-shadow: 0 8px 25px rgba(139,92,246,.22);
     }
-    /* tagline with icons */
+
     .tagline {
-      font-size: 16px;
-      margin-bottom: 12px;
       display: flex;
       justify-content: center;
-      gap: 30px;
+      gap: 35px;
       flex-wrap: wrap;
+      margin: 18px 0 30px;
     }
+
     .tagline span {
       display: flex;
       flex-direction: column;
       align-items: center;
-      font-weight: 800;
+      gap: 9px;
+
+      color: #ddd6fe;
+      font-size: 14px;
+      font-weight: 700;
     }
+
     .tagline img {
-      width: 26px;
-      height: 26px;
-      margin-bottom: 16px;
-      object-fit: cover;
+      width: 35px;
+      height: 35px;
+      padding: 5px;
+      object-fit: contain;
+
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
     }
+
     .info-sections {
       display: flex;
       justify-content: space-between;
-      gap: 16px;
-      margin: 14px 0;
+      gap: 18px;
+      margin: 20px 0;
       flex-wrap: wrap;
     }
-    .hours, .subscription {
+
+    .hours,
+    .subscription {
       flex: 1;
-      background: #fecd50;
-      border-radius: 16px;
-      padding: 10px;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
-      min-width: 80px; /* thoda choda karne ke liye */
+      min-width: 230px;
+      padding: 25px 18px;
+
+      background: linear-gradient(
+        160deg,
+        var(--panel2),
+        var(--panel)
+      );
+
+      border: 1px solid var(--border);
+      border-radius: 17px;
+
+      box-shadow: 0 10px 30px rgba(0,0,0,.22);
+
+      transition: .25s ease;
     }
-    .hours h2, .subscription h2 {
-      font-size: 20px;
-      margin-bottom: 8px;
+
+    .hours:hover,
+    .subscription:hover {
+      transform: translateY(-3px);
+      border-color: var(--purple2);
+      box-shadow: 0 12px 30px rgba(139,92,246,.12);
     }
-    .hours p, .subscription p {
-      font-size: 16px;
-      margin: 4px 0;
-      white-space: wrap; /* ek hi line me rakhega */
+
+    .hours h2,
+    .subscription h2 {
+      color: var(--purple2);
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 15px;
     }
-    /* Bottom buttons fixed */
+
+    .hours p,
+    .subscription p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+      margin: 5px 0;
+    }
+
+    .hours p:last-child {
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    .subscription p {
+      max-width: 340px;
+      margin: auto;
+    }
+
     .buttons {
       position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
+      bottom: 0;
+      left: 0;
+      width: 100%;
+
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
-      width: 100%;
-      max-width: 300px;
+      gap: 11px;
+
+      padding: 18px 20px 22px;
+
+      background: rgba(9,8,23,.94);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      z-index: 100;
     }
+
     .btn {
-      text-decoration: none;
-      padding: 14px;
-      border-radius: 12px;
-      font-weight: 600;
-      color: white;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-      font-size: 16px;
+      display: block;
       width: 100%;
+      max-width: 340px;
+      padding: 14px 18px;
+
+      border-radius: 11px;
+      text-decoration: none;
       text-align: center;
+
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+
+      transition: .25s ease;
     }
+
     .btn:hover {
       transform: translateY(-3px);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      filter: brightness(1.12);
     }
+
     .btn-whatsapp {
-      background: #25d366;
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      box-shadow: 0 7px 20px rgba(34,197,94,.16);
     }
+
     .btn-website {
-      background: #ff5722;
+      background: linear-gradient(135deg, var(--purple), #6541d9);
+      box-shadow: 0 7px 20px rgba(139,92,246,.2);
+    }
+
+    @media(max-width: 600px) {
+      .container {
+        padding: 22px 14px;
+      }
+
+      h1 {
+        font-size: 23px;
+        padding: 11px 16px;
+      }
+
+      .logo img {
+        width: 125px;
+      }
+
+      .tagline {
+        gap: 25px;
+      }
+
+      .info-sections {
+        flex-direction: column;
+        gap: 13px;
+      }
+
+      .hours,
+      .subscription {
+        min-width: 100%;
+        padding: 22px 15px;
+      }
+
+      .buttons {
+        padding: 13px 15px 18px;
+      }
     }
   </style>
 </head>
+
 <body>
+
   <div class="container">
-    <!-- Logo -->
+
+    <!-- LOGO -->
     <div class="logo">
-      <img src="assets/1000059103-removebg-preview.png" alt="The Mom's Kitchen Logo">
+      <img
+        src="assets/1000059103-removebg-preview.png"
+        alt="The Mom's Kitchen Logo"
+      >
     </div>
 
-    <!-- Business Name -->
+    <!-- BUSINESS NAME -->
     <h1>The Mom's Kitchen</h1>
 
-    <!-- Tagline with icons -->
+    <!-- TAGLINE -->
     <div class="tagline">
+
       <span>
-        <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="fresh">
+        <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Fresh">
         Fresh
       </span>
+
       <span>
-        <img src="https://cdn-icons-png.flaticon.com/512/590/590836.png" alt="homemade">
+        <img src="https://cdn-icons-png.flaticon.com/512/590/590836.png" alt="Homemade">
         Homemade
       </span>
+
       <span>
-        <img src="https://cdn-icons-png.flaticon.com/512/3075/3075979.png" alt="delicious">
+        <img src="https://cdn-icons-png.flaticon.com/512/3075/3075979.png" alt="Delicious">
         Delicious
       </span>
+
     </div>
 
-    <!-- Sections Side by Side -->
+    <!-- INFORMATION CARDS -->
     <div class="info-sections">
-      <!-- Open Hours -->
+
+      <!-- OPENING HOURS -->
       <div class="hours">
         <h2>Opening Hours</h2>
         <p>Monday to Saturday</p>
         <p>10:00 AM – 10:00 PM</p>
       </div>
 
-      <!-- Subscription Section -->
+      <!-- SUBSCRIPTION -->
       <div class="subscription">
         <h2>Meal Subscriptions</h2>
-        <p>Enjoy fresh, homemade meals daily at affordable prices.</p>
+        <p>
+          Enjoy fresh, homemade meals daily at affordable prices.
+        </p>
       </div>
+
     </div>
-      
-  <!-- Buttons Fixed Bottom -->
-  <div class="buttons">
-    <a href="https://wa.me/7557575736" target="_blank" class="btn btn-whatsapp">Chat on WhatsApp</a>
-    <a href="https://share.google/KdXMt65Vli0JzbREb" target="_blank" class="btn btn-website">Visit Website</a>
+
   </div>
+
+  <!-- FIXED BOTTOM BUTTONS -->
+  <div class="buttons">
+
+    <a
+      href="https://wa.me/7557575736"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn-whatsapp"
+    >
+      Chat on WhatsApp
+    </a>
+
+    <a
+      href="https://share.google/KdXMt65Vli0JzbREb"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn-website"
+    >
+      Visit Website
+    </a>
+
+  </div>
+
 </body>
 </html>
