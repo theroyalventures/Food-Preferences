@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090817">
+  <title>The Mom's Kitchen | Homemade Food</title>
 
-  <title>The Mom's Kitchen</title>
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -18,240 +18,269 @@
       --cyan: #22d3ee;
       --green: #22c55e;
       --text: #f5f3ff;
-      --muted: #a5a0bd;
+      --muted: #aaa5c2;
       --border: rgba(167,139,250,.22);
     }
 
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
     }
 
     body {
-      min-height: 90vh;
-      padding-bottom: 80px;
+      height: 100vh;
+      height: 100dvh;
+      padding: 12px;
       font-family: 'Inter', sans-serif;
       color: var(--text);
 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
       background:
-        radial-gradient(circle at 10% 0%, rgba(91,33,182,.22), transparent 35%),
-        radial-gradient(circle at 90% 100%, rgba(34,211,238,.08), transparent 30%),
+        radial-gradient(circle at 10% 5%, rgba(91,33,182,.25), transparent 35%),
+        radial-gradient(circle at 90% 95%, rgba(34,211,238,.10), transparent 35%),
         var(--bg);
     }
 
-    .container {
-      max-width: 900px;
-      margin: auto;
-      padding: 28px 20px;
+    .poster {
+      width: 100%;
+      max-width: 520px;
+      max-height: 100%;
+      overflow: hidden;
+      padding: clamp(16px, 3vh, 28px);
+
+      background: linear-gradient(155deg, var(--panel2), var(--panel));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+
+      box-shadow: 0 20px 60px rgba(0,0,0,.4);
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
+      gap: clamp(9px, 1.8vh, 16px);
+
+      animation: appear .7s ease-out;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .logo {
-      margin-bottom: 18px;
-    }
-
-    .logo img {
-      width: 150px;
-      max-width: 45%;
-      border-radius: 16px;
+      width: clamp(65px, 11vh, 95px);
+      height: clamp(65px, 11vh, 95px);
       object-fit: contain;
-      filter: drop-shadow(0 8px 18px rgba(0,0,0,.3));
+      border-radius: 18px;
+      background: white;
+      padding: 5px;
     }
 
-    h1 {
-      display: inline-block;
-      padding: 12px 22px;
-      margin: 8px 0 20px;
+    .brand {
+      font-size: clamp(1.5rem, 5vw, 2.1rem);
+      font-weight: 900;
+      letter-spacing: -.8px;
+      line-height: 1.1;
+    }
 
-      color: var(--text);
-      background: linear-gradient(
-        135deg,
-        var(--purple),
-        #6541d9
-      );
-
-      border: 1px solid rgba(196,181,253,.2);
-      border-radius: 13px;
-
-      font-size: 30px;
-      font-weight: 800;
-      box-shadow: 0 8px 25px rgba(139,92,246,.22);
+    .brand span {
+      color: var(--purple2);
     }
 
     .tagline {
+      color: var(--muted);
+      font-size: clamp(.72rem, 2.5vw, .9rem);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .divider {
+      width: 65px;
+      height: 3px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--purple), var(--cyan));
+    }
+
+    .headline {
+      font-size: clamp(1.1rem, 4vw, 1.5rem);
+      font-weight: 800;
+    }
+
+    .description {
+      color: var(--muted);
+      font-size: clamp(.76rem, 2.5vw, .9rem);
+      line-height: 1.6;
+      max-width: 390px;
+    }
+
+    .features {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .feature {
+      padding: 12px 5px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.035);
+      border: 1px solid var(--border);
+    }
+
+    .feature .emoji {
+      display: block;
+      font-size: 1.35rem;
+      margin-bottom: 5px;
+    }
+
+    .feature strong {
+      font-size: clamp(.65rem, 2vw, .76rem);
+      display: block;
+    }
+
+    .special {
+      width: 100%;
+      padding: 13px;
+      border-radius: 13px;
+      background: linear-gradient(
+        110deg,
+        rgba(139,92,246,.17),
+        rgba(34,211,238,.07)
+      );
+      border: 1px solid var(--border);
+    }
+
+    .special h2 {
+      font-size: clamp(.9rem, 3vw, 1.05rem);
+      margin-bottom: 5px;
+    }
+
+    .special p {
+      color: var(--muted);
+      font-size: clamp(.7rem, 2.3vw, .82rem);
+      line-height: 1.5;
+    }
+
+    .timing {
+      width: 100%;
       display: flex;
       justify-content: center;
-      gap: 35px;
-      flex-wrap: wrap;
-      margin: 18px 0 30px;
-    }
-
-    .tagline span {
-      display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 9px;
-
-      color: #ddd6fe;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .tagline img {
-      width: 35px;
-      height: 35px;
-      padding: 5px;
-      object-fit: contain;
-
-      background: var(--panel2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-
-    .info-sections {
-      display: flex;
-      justify-content: space-between;
-      gap: 18px;
-      margin: 20px 0;
-      flex-wrap: wrap;
-    }
-
-    .hours,
-    .subscription {
-      flex: 1;
-      min-width: 230px;
-      padding: 25px 18px;
-
-      background: linear-gradient(
-        160deg,
-        var(--panel2),
-        var(--panel)
-      );
-
-      border: 1px solid var(--border);
-      border-radius: 17px;
-
-      box-shadow: 0 10px 30px rgba(0,0,0,.22);
-
-      transition: .25s ease;
-    }
-
-    .hours:hover,
-    .subscription:hover {
-      transform: translateY(-3px);
-      border-color: var(--purple2);
-      box-shadow: 0 12px 30px rgba(139,92,246,.12);
-    }
-
-    .hours h2,
-    .subscription h2 {
-      color: var(--purple2);
-      font-size: 19px;
-      font-weight: 700;
-      margin-bottom: 15px;
-    }
-
-    .hours p,
-    .subscription p {
+      gap: 8px;
       color: var(--muted);
-      font-size: 14px;
-      line-height: 1.8;
-      margin: 5px 0;
+      font-size: clamp(.7rem, 2.3vw, .82rem);
     }
 
-    .hours p:last-child {
-      color: var(--cyan);
-      font-weight: 600;
+    .timing strong {
+      color: var(--text);
     }
 
-    .subscription p {
-      max-width: 340px;
-      margin: auto;
-    }
-
-    .buttons {
-      position: fixed;
-      bottom: 0;
-      left: 0;
+    .actions {
       width: 100%;
-
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 11px;
-
-      padding: 18px 20px 22px;
-
-      background: rgba(9,8,23,.94);
-      border-top: 1px solid var(--border);
-      backdrop-filter: blur(12px);
-      z-index: 100;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
     .btn {
-      display: block;
-      width: 100%;
-      max-width: 340px;
-      padding: 14px 18px;
-
+      padding: 13px 8px;
       border-radius: 11px;
       text-decoration: none;
-      text-align: center;
-
       color: white;
-      font-size: 14px;
-      font-weight: 700;
-
-      transition: .25s ease;
+      font-size: clamp(.75rem, 2.5vw, .9rem);
+      font-weight: 800;
+      transition: .2s ease;
     }
 
     .btn:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       filter: brightness(1.12);
     }
 
-    .btn-whatsapp {
-      background: linear-gradient(135deg, #16a34a, #22c55e);
-      box-shadow: 0 7px 20px rgba(34,197,94,.16);
+    .whatsapp {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      box-shadow: 0 7px 20px rgba(34,197,94,.18);
     }
 
-    .btn-website {
+    .website {
       background: linear-gradient(135deg, var(--purple), #6541d9);
       box-shadow: 0 7px 20px rgba(139,92,246,.2);
     }
 
-    @media(max-width: 600px) {
-      .container {
-        padding: 22px 14px;
+    .footer {
+      color: #77718f;
+      font-size: .68rem;
+      letter-spacing: 1px;
+    }
+
+    @media (max-height: 650px) {
+      body {
+        padding: 7px;
       }
 
-      h1 {
-        font-size: 23px;
-        padding: 11px 16px;
+      .poster {
+        padding: 12px;
+        gap: 8px;
+        border-radius: 16px;
       }
 
-      .logo img {
-        width: 125px;
+      .logo {
+        width: 55px;
+        height: 55px;
       }
 
-      .tagline {
-        gap: 25px;
+      .feature {
+        padding: 8px 4px;
       }
 
-      .info-sections {
-        flex-direction: column;
-        gap: 13px;
+      .special {
+        padding: 9px;
       }
 
-      .hours,
-      .subscription {
-        min-width: 100%;
-        padding: 22px 15px;
+      .btn {
+        padding: 10px 7px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .poster {
+        padding: 12px 9px;
       }
 
-      .buttons {
-        padding: 13px 15px 18px;
+      .features {
+        gap: 5px;
+      }
+
+      .feature strong {
+        font-size: .61rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .poster {
+        animation: none;
+      }
+
+      .btn {
+        transition: none;
       }
     }
   </style>
@@ -259,75 +288,96 @@
 
 <body>
 
-  <div class="container">
+  <main class="poster">
 
-    <!-- LOGO -->
-    <div class="logo">
-      <img
-        src="assets/26a0a991-6a84-43b9-8fa3-2f54275942b1_20250611_223104_0000.png"
-        alt="The Mom's Kitchen Logo"
-      >
+    <!-- BRAND LOGO -->
+    <img
+      class="logo"
+      src="assets/26a0a991-6a84-43b9-8fa3-2f54275942b1_20250611_223104_0000.png"
+      alt="The Mom's Kitchen Logo"
+    >
+
+    <!-- BRAND NAME -->
+    <div>
+      <h1 class="brand">THE MOM'S <span>KITCHEN</span></h1>
+      <p class="tagline">Fresh • Homemade • Delicious</p>
     </div>
 
-    <!-- BUSINESS NAME -->
-    <h1>The Mom's Kitchen</h1>
+    <div class="divider"></div>
 
-    <!-- TAGLINE -->
-    <div class="tagline">
+    <!-- MAIN MESSAGE -->
+    <h2 class="headline">A Taste of Home, Made with Love ❤️</h2>
 
-      <span>
-        <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Fresh">
-        Fresh
-      </span>
+    <p class="description">
+      Enjoy delicious homemade food, freshly prepared with care
+      and served with the warmth of a mother's kitchen.
+    </p>
 
-      <span>
-        <img src="https://cdn-icons-png.flaticon.com/512/590/590836.png" alt="Homemade">
-        Homemade
-      </span>
+    <!-- WHY CHOOSE US -->
+    <section class="features">
 
-      <span>
-        <img src="assets/Masala Maggie.jpg" alt="Delicious">
-        Delicious
-      </span>
-
-    </div>
-
-    <!-- INFORMATION CARDS -->
-    <div class="info-sections">
-
-      <!-- OPENING HOURS -->
-      <div class="hours">
-        <h2>Opening Hours</h2>
-        <p>Monday to Saturday</p>
-        <p>10:00 AM – 10:00 PM</p>
+      <div class="feature">
+        <span class="emoji">🏡</span>
+        <strong>Homemade Taste</strong>
       </div>
 
-    
+      <div class="feature">
+        <span class="emoji">🥗</span>
+        <strong>Freshly Prepared</strong>
+      </div>
 
-  </div>
+      <div class="feature">
+        <span class="emoji">❤️</span>
+        <strong>Made with Love</strong>
+      </div>
 
-  <!-- FIXED BOTTOM BUTTONS -->
-  <div class="buttons">
+    </section>
 
-    <a
-      href="https://wa.me/7557575736"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="btn btn-whatsapp"
-    >
-      Chat on WhatsApp
-    </a>
+    <!-- TODAY'S SPECIAL -->
+    <section class="special">
+      <h2>🍽️ Today's Special</h2>
+      <p>
+        Something delicious is waiting for you!
+        Contact us to know today's available menu.
+      </p>
+    </section>
 
-    <a
-      href="https://share.google/KdXMt65Vli0JzbREb"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="btn btn-website"
-    >
-      Visit Website
-    </a>
+    <!-- BUSINESS HOURS -->
+    <div class="timing">
+      <span>🕒</span>
+      <span>
+        <strong>Mon – Sat</strong> &nbsp;|&nbsp; 10 AM – 10 PM
+      </span>
+    </div>
 
-  </div>
+    <!-- CONTACT BUTTONS -->
+    <section class="actions">
+
+      <a
+        class="btn whatsapp"
+        href="https://wa.me/7557575736"
+        target="_blank"
+        rel="noopener"
+      >
+        💬 Order on WhatsApp
+      </a>
+
+      <a
+        class="btn website"
+        href="https://share.google/KdXMt65Vli0JzbREb"
+        target="_blank"
+        rel="noopener"
+      >
+        🌐 Visit Website
+      </a>
+
+    </section>
+
+    <footer class="footer">
+      THE MOM'S KITCHEN • MADE WITH ❤️
+    </footer>
+
+  </main>
 
 </body>
 </html>
